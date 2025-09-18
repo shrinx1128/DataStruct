@@ -21,22 +21,11 @@ A Java application for managing a network of hubs with weighted edges (distances
 
 ### Application Classes
 
-- **`GraphNetworkApp`** - Console-based application with menu system
-- **`TestGraphNetwork`** - Demo program with sample data
 - **`Packaging`** - JavaFX-based GUI application (requires JavaFX)
 
 ## How to Run
 
-### Console Version (Recommended)
-```bash
-javac -d bin src/packaging/*.java
-java -cp bin packaging.GraphNetworkApp
-```
-
-### Test Demo
-```bash
-javac -d bin src/packaging/*.java
-java -cp bin packaging.TestGraphNetwork
+p bin packaging.TestGraphNetwork
 ```
 
 ### GUI Version (requires JavaFX)
@@ -127,8 +116,6 @@ Packaging/
 │   ├── Hub.java               # Hub class (name only)
 │   ├── Displayable.java        # Displayable interface
 │   ├── GraphView.java          # JavaFX visualization
-│   ├── GraphNetworkApp.java    # Console application
-│   ├── TestGraphNetwork.java   # Demo program
 │   └── Packaging.java          # JavaFX application
 └── README.md                   # This file
 ```

@@ -1,0 +1,594 @@
+<html>
+<head>
+<title>Packaging.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #bcbec4;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Packaging.java</font>
+</center></td></tr></table>
+<pre><span class="s0">/* 
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license 
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template 
+ */</span>
+<span class="s2">package </span><span class="s1">packaging</span><span class="s3">;</span>
+
+<span class="s2">import </span><span class="s1">javafx</span><span class="s3">.</span><span class="s1">application</span><span class="s3">.</span><span class="s1">Application</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">javafx</span><span class="s3">.</span><span class="s1">application</span><span class="s3">.</span><span class="s1">Platform</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">javafx</span><span class="s3">.</span><span class="s1">geometry</span><span class="s3">.</span><span class="s1">Insets</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">javafx</span><span class="s3">.</span><span class="s1">scene</span><span class="s3">.</span><span class="s1">Scene</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">javafx</span><span class="s3">.</span><span class="s1">scene</span><span class="s3">.</span><span class="s1">control</span><span class="s3">.*;</span>
+<span class="s2">import </span><span class="s1">javafx</span><span class="s3">.</span><span class="s1">scene</span><span class="s3">.</span><span class="s1">layout</span><span class="s3">.</span><span class="s1">BorderPane</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">javafx</span><span class="s3">.</span><span class="s1">scene</span><span class="s3">.</span><span class="s1">layout</span><span class="s3">.</span><span class="s1">GridPane</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">javafx</span><span class="s3">.</span><span class="s1">scene</span><span class="s3">.</span><span class="s1">layout</span><span class="s3">.</span><span class="s1">HBox</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">javafx</span><span class="s3">.</span><span class="s1">scene</span><span class="s3">.</span><span class="s1">layout</span><span class="s3">.</span><span class="s1">VBox</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">javafx</span><span class="s3">.</span><span class="s1">stage</span><span class="s3">.</span><span class="s1">Stage</span><span class="s3">;</span>
+
+<span class="s2">import </span><span class="s1">java</span><span class="s3">.</span><span class="s1">util</span><span class="s3">.</span><span class="s1">Scanner</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">java</span><span class="s3">.</span><span class="s1">util</span><span class="s3">.</span><span class="s1">List</span><span class="s3">;</span>
+
+<span class="s2">public class </span><span class="s1">Packaging </span><span class="s2">extends </span><span class="s1">Application </span><span class="s3">{</span>
+    
+    <span class="s2">private </span><span class="s1">WeightedGraph</span><span class="s3">&lt;</span><span class="s1">Hub</span><span class="s3">&gt; </span><span class="s1">graph</span><span class="s3">; </span><span class="s0">// main graph data structure(data storage)</span>
+    <span class="s2">private </span><span class="s1">Scanner scanner</span><span class="s3">;</span>
+    <span class="s2">private </span><span class="s1">GraphView graphView</span><span class="s3">; </span><span class="s0">// use for visual component</span>
+    
+    <span class="s2">public </span><span class="s1">Packaging</span><span class="s3">() {</span>
+        <span class="s1">graph </span><span class="s3">= </span><span class="s2">new </span><span class="s1">WeightedGraph</span><span class="s3">&lt;&gt;();</span>
+        <span class="s1">scanner </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Scanner</span><span class="s3">(</span><span class="s1">System</span><span class="s3">.</span><span class="s1">in</span><span class="s3">);</span>
+    <span class="s3">}</span>
+    
+    <span class="s1">@Override</span>
+    <span class="s2">public void </span><span class="s1">start</span><span class="s3">(</span><span class="s1">Stage primaryStage</span><span class="s3">) {</span>
+        <span class="s1">primaryStage</span><span class="s3">.</span><span class="s1">setTitle</span><span class="s3">(</span><span class="s4">&quot;Graph Network Management System&quot;</span><span class="s3">);</span>
+        
+        <span class="s0">// Create menu buttons </span>
+        <span class="s1">Button addHubBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Add Hub&quot;</span><span class="s3">);</span>
+        <span class="s1">Button addRouteBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Add Bidirectional Route&quot;</span><span class="s3">);</span>
+        <span class="s1">Button removeHubBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Remove Hub&quot;</span><span class="s3">);</span>
+        <span class="s1">Button removeRouteBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Remove Route&quot;</span><span class="s3">);</span>
+        <span class="s1">Button showTraversalBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Show Traversal Graph Network&quot;</span><span class="s3">);</span>
+        <span class="s1">Button exitBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Exit&quot;</span><span class="s3">);</span>
+        
+        <span class="s0">//Function of each button </span>
+        <span class="s0">// I set button actions and you guys can think like kotlin click on it then onNext </span>
+        <span class="s1">addHubBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; showAddHubDialog</span><span class="s3">());</span>
+        <span class="s1">removeHubBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; showRemoveHubDialog</span><span class="s3">());</span>
+        <span class="s1">removeRouteBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; showRemoveRouteDialog</span><span class="s3">());</span>
+        <span class="s1">addRouteBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; showAddRouteDialog</span><span class="s3">());</span>
+        <span class="s1">showTraversalBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; showTraversalGraph</span><span class="s3">());</span>
+        <span class="s1">exitBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; </span><span class="s3">{</span>
+            <span class="s1">Platform</span><span class="s3">.</span><span class="s1">exit</span><span class="s3">();</span>
+            <span class="s1">System</span><span class="s3">.</span><span class="s1">exit</span><span class="s3">(</span><span class="s5">0</span><span class="s3">);</span>
+        <span class="s3">});</span>
+        
+        <span class="s0">// Create layout</span>
+        <span class="s1">VBox menuBox </span><span class="s3">= </span><span class="s2">new </span><span class="s1">VBox</span><span class="s3">(</span><span class="s5">10</span><span class="s3">);</span>
+        <span class="s1">menuBox</span><span class="s3">.</span><span class="s1">setPadding</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Insets</span><span class="s3">(</span><span class="s5">20</span><span class="s3">));</span>
+        <span class="s1">menuBox</span><span class="s3">.</span><span class="s1">getChildren</span><span class="s3">().</span><span class="s1">addAll</span><span class="s3">(</span>
+            <span class="s2">new </span><span class="s1">Label</span><span class="s3">(</span><span class="s4">&quot;Graph Network Management System&quot;</span><span class="s3">),</span>
+           <span class="s0">// button </span>
+            <span class="s1">addHubBtn</span><span class="s3">, </span>
+            <span class="s1">addRouteBtn</span><span class="s3">,</span>
+            <span class="s1">removeHubBtn</span><span class="s3">,</span>
+            <span class="s1">removeRouteBtn</span><span class="s3">,</span>
+            <span class="s1">showTraversalBtn</span><span class="s3">,</span>
+            <span class="s1">exitBtn</span>
+        <span class="s3">);</span>
+        
+        <span class="s1">Scene scene </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Scene</span><span class="s3">(</span><span class="s1">menuBox</span><span class="s3">, </span><span class="s5">400</span><span class="s3">, </span><span class="s5">300</span><span class="s3">); </span><span class="s0">// screen size</span>
+        <span class="s1">primaryStage</span><span class="s3">.</span><span class="s1">setScene</span><span class="s3">(</span><span class="s1">scene</span><span class="s3">);</span>
+        <span class="s1">primaryStage</span><span class="s3">.</span><span class="s1">show</span><span class="s3">();</span>
+    <span class="s3">}</span>
+    
+    <span class="s2">private void </span><span class="s1">showAddHubDialog</span><span class="s3">() {</span>
+        <span class="s1">Stage dialog </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Stage</span><span class="s3">(); </span><span class="s0">// create a new window </span>
+        <span class="s1">dialog</span><span class="s3">.</span><span class="s1">setTitle</span><span class="s3">(</span><span class="s4">&quot;Add Hub&quot;</span><span class="s3">);</span>
+        
+        <span class="s1">GridPane grid </span><span class="s3">= </span><span class="s2">new </span><span class="s1">GridPane</span><span class="s3">();</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">setPadding</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Insets</span><span class="s3">(</span><span class="s5">20</span><span class="s3">));</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">setVgap</span><span class="s3">(</span><span class="s5">10</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">setHgap</span><span class="s3">(</span><span class="s5">10</span><span class="s3">);</span>
+        
+        <span class="s1">TextField nameField </span><span class="s3">= </span><span class="s2">new </span><span class="s1">TextField</span><span class="s3">();</span>
+        
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Label</span><span class="s3">(</span><span class="s4">&quot;Hub Name:&quot;</span><span class="s3">), </span><span class="s5">0</span><span class="s3">, </span><span class="s5">0</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s1">nameField</span><span class="s3">, </span><span class="s5">1</span><span class="s3">, </span><span class="s5">0</span><span class="s3">);</span>
+        
+        <span class="s1">Button addBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Add Hub&quot;</span><span class="s3">);</span>
+        <span class="s1">Button cancelBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Cancel&quot;</span><span class="s3">);</span>
+        
+        <span class="s1">addBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; </span><span class="s3">{</span>
+            <span class="s1">String name </span><span class="s3">= </span><span class="s1">nameField</span><span class="s3">.</span><span class="s1">getText</span><span class="s3">().</span><span class="s1">trim</span><span class="s3">();</span>
+            <span class="s2">if </span><span class="s3">(!</span><span class="s1">name</span><span class="s3">.</span><span class="s1">isEmpty</span><span class="s3">()) {</span>
+                <span class="s1">Hub hub </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Hub</span><span class="s3">(</span><span class="s1">name</span><span class="s3">);</span>
+                <span class="s2">if </span><span class="s3">(</span><span class="s1">graph</span><span class="s3">.</span><span class="s1">addVertex</span><span class="s3">(</span><span class="s1">hub</span><span class="s3">)) { </span><span class="s0">//add nodes </span>
+                    <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Success&quot;</span><span class="s3">, </span><span class="s4">&quot;Hub added successfully!&quot;</span><span class="s3">);</span>
+                <span class="s3">} </span><span class="s2">else </span><span class="s3">{ </span><span class="s0">// error message </span>
+                    <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Hub already exists!&quot;</span><span class="s3">);</span>
+                <span class="s3">}</span>
+                <span class="s1">dialog</span><span class="s3">.</span><span class="s1">close</span><span class="s3">();</span>
+            <span class="s3">} </span><span class="s2">else </span><span class="s3">{ </span><span class="s0">// error message</span>
+                <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Hub name cannot be empty!&quot;</span><span class="s3">);</span>
+            <span class="s3">}</span>
+        <span class="s3">});</span>
+        
+        <span class="s1">cancelBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; dialog</span><span class="s3">.</span><span class="s1">close</span><span class="s3">());</span>
+        
+        <span class="s1">HBox buttonBox </span><span class="s3">= </span><span class="s2">new </span><span class="s1">HBox</span><span class="s3">(</span><span class="s5">10</span><span class="s3">);</span>
+        <span class="s1">buttonBox</span><span class="s3">.</span><span class="s1">getChildren</span><span class="s3">().</span><span class="s1">addAll</span><span class="s3">(</span><span class="s1">addBtn</span><span class="s3">, </span><span class="s1">cancelBtn</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s1">buttonBox</span><span class="s3">, </span><span class="s5">1</span><span class="s3">, </span><span class="s5">1</span><span class="s3">);</span>
+        
+        <span class="s1">Scene dialogScene </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Scene</span><span class="s3">(</span><span class="s1">grid</span><span class="s3">, </span><span class="s5">300</span><span class="s3">, </span><span class="s5">150</span><span class="s3">);</span>
+        <span class="s1">dialog</span><span class="s3">.</span><span class="s1">setScene</span><span class="s3">(</span><span class="s1">dialogScene</span><span class="s3">);</span>
+        <span class="s1">dialog</span><span class="s3">.</span><span class="s1">showAndWait</span><span class="s3">();</span>
+    <span class="s3">}</span>
+
+    <span class="s2">private void </span><span class="s1">showRemoveHubDialog</span><span class="s3">() {</span>
+        <span class="s2">if </span><span class="s3">(</span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getSize</span><span class="s3">() == </span><span class="s5">0</span><span class="s3">) {</span>
+            <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;No hubs to remove!&quot;</span><span class="s3">);</span>
+            <span class="s2">return</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s1">Stage dialog </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Stage</span><span class="s3">();</span>
+        <span class="s1">dialog</span><span class="s3">.</span><span class="s1">setTitle</span><span class="s3">(</span><span class="s4">&quot;Remove Hub&quot;</span><span class="s3">);</span>
+
+        <span class="s1">VBox box </span><span class="s3">= </span><span class="s2">new </span><span class="s1">VBox</span><span class="s3">(</span><span class="s5">10</span><span class="s3">);</span>
+        <span class="s1">box</span><span class="s3">.</span><span class="s1">setPadding</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Insets</span><span class="s3">(</span><span class="s5">20</span><span class="s3">));</span>
+
+        <span class="s1">ComboBox</span><span class="s3">&lt;</span><span class="s1">String</span><span class="s3">&gt; </span><span class="s1">hubCombo </span><span class="s3">= </span><span class="s2">new </span><span class="s1">ComboBox</span><span class="s3">&lt;&gt;();</span>
+        <span class="s2">for </span><span class="s3">(</span><span class="s1">Hub hub </span><span class="s3">: </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getVertices</span><span class="s3">()) {</span>
+            <span class="s1">hubCombo</span><span class="s3">.</span><span class="s1">getItems</span><span class="s3">().</span><span class="s1">add</span><span class="s3">(</span><span class="s1">hub</span><span class="s3">.</span><span class="s1">getName</span><span class="s3">());</span>
+        <span class="s3">}</span>
+
+        <span class="s1">Button removeBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Remove&quot;</span><span class="s3">);</span>
+        <span class="s1">Button cancelBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Cancel&quot;</span><span class="s3">);</span>
+
+        <span class="s1">removeBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; </span><span class="s3">{</span>
+            <span class="s1">String hubName </span><span class="s3">= </span><span class="s1">hubCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">();</span>
+            <span class="s2">if </span><span class="s3">(</span><span class="s1">hubName </span><span class="s3">== </span><span class="s2">null</span><span class="s3">) {</span>
+                <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Please select a hub!&quot;</span><span class="s3">);</span>
+                <span class="s2">return</span><span class="s3">;</span>
+            <span class="s3">}</span>
+            <span class="s2">boolean </span><span class="s1">removed </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">removeVertex</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Hub</span><span class="s3">(</span><span class="s1">hubName</span><span class="s3">));</span>
+            <span class="s2">if </span><span class="s3">(</span><span class="s1">removed</span><span class="s3">) {</span>
+                <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Success&quot;</span><span class="s3">, </span><span class="s4">&quot;Hub removed successfully!&quot;</span><span class="s3">);</span>
+            <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+                <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Hub could not be removed!&quot;</span><span class="s3">);</span>
+            <span class="s3">}</span>
+            <span class="s1">dialog</span><span class="s3">.</span><span class="s1">close</span><span class="s3">();</span>
+        <span class="s3">});</span>
+
+        <span class="s1">cancelBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; dialog</span><span class="s3">.</span><span class="s1">close</span><span class="s3">());</span>
+
+        <span class="s1">HBox buttonBox </span><span class="s3">= </span><span class="s2">new </span><span class="s1">HBox</span><span class="s3">(</span><span class="s5">10</span><span class="s3">, </span><span class="s1">removeBtn</span><span class="s3">, </span><span class="s1">cancelBtn</span><span class="s3">);</span>
+        <span class="s1">box</span><span class="s3">.</span><span class="s1">getChildren</span><span class="s3">().</span><span class="s1">addAll</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Label</span><span class="s3">(</span><span class="s4">&quot;Select Hub to Remove:&quot;</span><span class="s3">), </span><span class="s1">hubCombo</span><span class="s3">, </span><span class="s1">buttonBox</span><span class="s3">);</span>
+
+        <span class="s1">dialog</span><span class="s3">.</span><span class="s1">setScene</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Scene</span><span class="s3">(</span><span class="s1">box</span><span class="s3">, </span><span class="s5">300</span><span class="s3">, </span><span class="s5">150</span><span class="s3">));</span>
+        <span class="s1">dialog</span><span class="s3">.</span><span class="s1">showAndWait</span><span class="s3">();</span>
+    <span class="s3">}</span>
+
+
+    <span class="s2">private void </span><span class="s1">showAddRouteDialog</span><span class="s3">() {</span>
+        <span class="s2">if </span><span class="s3">(</span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getSize</span><span class="s3">() &lt; </span><span class="s5">2</span><span class="s3">) {</span>
+            <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Need at least 2 hubs to add a route!&quot;</span><span class="s3">);</span>
+            <span class="s2">return</span><span class="s3">;</span>
+        <span class="s3">}</span>
+        
+        <span class="s1">Stage dialog </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Stage</span><span class="s3">();</span>
+        <span class="s1">dialog</span><span class="s3">.</span><span class="s1">setTitle</span><span class="s3">(</span><span class="s4">&quot;Add Bidirectional Route&quot;</span><span class="s3">);</span>
+        
+        <span class="s1">GridPane grid </span><span class="s3">= </span><span class="s2">new </span><span class="s1">GridPane</span><span class="s3">();</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">setPadding</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Insets</span><span class="s3">(</span><span class="s5">20</span><span class="s3">));</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">setVgap</span><span class="s3">(</span><span class="s5">10</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">setHgap</span><span class="s3">(</span><span class="s5">10</span><span class="s3">);</span>
+        
+        <span class="s1">ComboBox</span><span class="s3">&lt;</span><span class="s1">String</span><span class="s3">&gt; </span><span class="s1">fromCombo </span><span class="s3">= </span><span class="s2">new </span><span class="s1">ComboBox</span><span class="s3">&lt;&gt;();</span>
+        <span class="s1">ComboBox</span><span class="s3">&lt;</span><span class="s1">String</span><span class="s3">&gt; </span><span class="s1">toCombo </span><span class="s3">= </span><span class="s2">new </span><span class="s1">ComboBox</span><span class="s3">&lt;&gt;();</span>
+        <span class="s1">TextField distanceField </span><span class="s3">= </span><span class="s2">new </span><span class="s1">TextField</span><span class="s3">();</span>
+        
+        <span class="s0">// Dropdown list with hub names</span>
+        <span class="s1">List</span><span class="s3">&lt;</span><span class="s1">Hub</span><span class="s3">&gt; </span><span class="s1">vertices </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getVertices</span><span class="s3">();</span>
+        <span class="s2">for </span><span class="s3">(</span><span class="s1">Hub hub </span><span class="s3">: </span><span class="s1">vertices</span><span class="s3">) {</span>
+            <span class="s1">fromCombo</span><span class="s3">.</span><span class="s1">getItems</span><span class="s3">().</span><span class="s1">add</span><span class="s3">(</span><span class="s1">hub</span><span class="s3">.</span><span class="s1">getName</span><span class="s3">());</span>
+            <span class="s1">toCombo</span><span class="s3">.</span><span class="s1">getItems</span><span class="s3">().</span><span class="s1">add</span><span class="s3">(</span><span class="s1">hub</span><span class="s3">.</span><span class="s1">getName</span><span class="s3">());</span>
+        <span class="s3">}</span>
+        
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Label</span><span class="s3">(</span><span class="s4">&quot;Hub A:&quot;</span><span class="s3">), </span><span class="s5">0</span><span class="s3">, </span><span class="s5">0</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s1">fromCombo</span><span class="s3">, </span><span class="s5">1</span><span class="s3">, </span><span class="s5">0</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Label</span><span class="s3">(</span><span class="s4">&quot;Hub B:&quot;</span><span class="s3">), </span><span class="s5">0</span><span class="s3">, </span><span class="s5">1</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s1">toCombo</span><span class="s3">, </span><span class="s5">1</span><span class="s3">, </span><span class="s5">1</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Label</span><span class="s3">(</span><span class="s4">&quot;Distance (km):&quot;</span><span class="s3">), </span><span class="s5">0</span><span class="s3">, </span><span class="s5">2</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s1">distanceField</span><span class="s3">, </span><span class="s5">1</span><span class="s3">, </span><span class="s5">2</span><span class="s3">);</span>
+        
+        <span class="s0">// mention this is bidirectional </span>
+        <span class="s1">Label infoLabel </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Label</span><span class="s3">(</span><span class="s4">&quot;This is two-way connection between the selected hubs(bidirectional)&quot;</span><span class="s3">);</span>
+        <span class="s1">infoLabel</span><span class="s3">.</span><span class="s1">setStyle</span><span class="s3">(</span><span class="s4">&quot;-fx-text-fill: blue; -fx-font-style: italic;&quot;</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s1">infoLabel</span><span class="s3">, </span><span class="s5">0</span><span class="s3">, </span><span class="s5">3</span><span class="s3">, </span><span class="s5">2</span><span class="s3">, </span><span class="s5">1</span><span class="s3">);</span>
+        
+        <span class="s1">Button addBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Add Edges&quot;</span><span class="s3">);</span>
+        <span class="s1">Button cancelBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Cancel&quot;</span><span class="s3">);</span>
+        
+        <span class="s1">addBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; </span><span class="s3">{</span>
+            <span class="s2">try </span><span class="s3">{</span>
+                <span class="s1">String fromName </span><span class="s3">= </span><span class="s1">fromCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">();</span>
+                <span class="s1">String toName </span><span class="s3">= </span><span class="s1">toCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">();</span>
+                <span class="s2">double </span><span class="s1">distance </span><span class="s3">= </span><span class="s1">Double</span><span class="s3">.</span><span class="s1">parseDouble</span><span class="s3">(</span><span class="s1">distanceField</span><span class="s3">.</span><span class="s1">getText</span><span class="s3">());</span>
+                
+                <span class="s2">if </span><span class="s3">(</span><span class="s1">fromName </span><span class="s3">== </span><span class="s2">null </span><span class="s3">|| </span><span class="s1">toName </span><span class="s3">== </span><span class="s2">null</span><span class="s3">) {</span>
+                    <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Please select both hubs!&quot;</span><span class="s3">);</span>
+                    <span class="s2">return</span><span class="s3">;</span>
+                <span class="s3">}</span>
+                
+                <span class="s2">if </span><span class="s3">(</span><span class="s1">fromName</span><span class="s3">.</span><span class="s1">equals</span><span class="s3">(</span><span class="s1">toName</span><span class="s3">)) {</span>
+                    <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Cannot connect hub to itself!&quot;</span><span class="s3">);</span>
+                    <span class="s2">return</span><span class="s3">;</span>
+                <span class="s3">}</span>
+                
+                <span class="s2">int </span><span class="s1">fromIndex </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getIndex</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Hub</span><span class="s3">(</span><span class="s1">fromName</span><span class="s3">));</span>
+                <span class="s2">int </span><span class="s1">toIndex </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getIndex</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Hub</span><span class="s3">(</span><span class="s1">toName</span><span class="s3">));</span>
+                
+                <span class="s2">if </span><span class="s3">(</span><span class="s1">graph</span><span class="s3">.</span><span class="s1">addEdge</span><span class="s3">(</span><span class="s1">fromIndex</span><span class="s3">, </span><span class="s1">toIndex</span><span class="s3">, </span><span class="s1">distance</span><span class="s3">)) {</span>
+                    <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Success&quot;</span><span class="s3">, </span><span class="s4">&quot;Edge added successfully!</span><span class="s2">\n</span><span class="s4">&quot;</span><span class="s3">);</span>
+                <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+                    <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Edge already exists!&quot;</span><span class="s3">);</span>
+                <span class="s3">}</span>
+                <span class="s1">dialog</span><span class="s3">.</span><span class="s1">close</span><span class="s3">();</span>
+            <span class="s3">} </span><span class="s2">catch </span><span class="s3">(</span><span class="s1">NumberFormatException ex</span><span class="s3">) {</span>
+                <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Please enter valid distance!&quot;</span><span class="s3">);</span>
+            <span class="s3">}</span>
+        <span class="s3">});</span>
+        
+        <span class="s1">cancelBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; dialog</span><span class="s3">.</span><span class="s1">close</span><span class="s3">());</span>
+        
+        <span class="s1">HBox buttonBox </span><span class="s3">= </span><span class="s2">new </span><span class="s1">HBox</span><span class="s3">(</span><span class="s5">10</span><span class="s3">);</span>
+        <span class="s1">buttonBox</span><span class="s3">.</span><span class="s1">getChildren</span><span class="s3">().</span><span class="s1">addAll</span><span class="s3">(</span><span class="s1">addBtn</span><span class="s3">, </span><span class="s1">cancelBtn</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s1">buttonBox</span><span class="s3">, </span><span class="s5">1</span><span class="s3">, </span><span class="s5">4</span><span class="s3">);</span>
+        
+        <span class="s1">Scene dialogScene </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Scene</span><span class="s3">(</span><span class="s1">grid</span><span class="s3">, </span><span class="s5">350</span><span class="s3">, </span><span class="s5">250</span><span class="s3">);</span>
+        <span class="s1">dialog</span><span class="s3">.</span><span class="s1">setScene</span><span class="s3">(</span><span class="s1">dialogScene</span><span class="s3">);</span>
+        <span class="s1">dialog</span><span class="s3">.</span><span class="s1">showAndWait</span><span class="s3">();</span>
+    <span class="s3">}</span>
+
+    <span class="s2">private void </span><span class="s1">showRemoveRouteDialog</span><span class="s3">() {</span>
+        <span class="s2">if </span><span class="s3">(</span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getSize</span><span class="s3">() &lt; </span><span class="s5">2</span><span class="s3">) {</span>
+            <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Not enough hubs to remove a route!&quot;</span><span class="s3">);</span>
+            <span class="s2">return</span><span class="s3">;</span>
+        <span class="s3">}</span>
+
+        <span class="s1">Stage dialog </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Stage</span><span class="s3">();</span>
+        <span class="s1">dialog</span><span class="s3">.</span><span class="s1">setTitle</span><span class="s3">(</span><span class="s4">&quot;Remove Route&quot;</span><span class="s3">);</span>
+
+        <span class="s1">GridPane grid </span><span class="s3">= </span><span class="s2">new </span><span class="s1">GridPane</span><span class="s3">();</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">setPadding</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Insets</span><span class="s3">(</span><span class="s5">20</span><span class="s3">));</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">setVgap</span><span class="s3">(</span><span class="s5">10</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">setHgap</span><span class="s3">(</span><span class="s5">10</span><span class="s3">);</span>
+
+        <span class="s1">ComboBox</span><span class="s3">&lt;</span><span class="s1">String</span><span class="s3">&gt; </span><span class="s1">fromCombo </span><span class="s3">= </span><span class="s2">new </span><span class="s1">ComboBox</span><span class="s3">&lt;&gt;();</span>
+        <span class="s1">ComboBox</span><span class="s3">&lt;</span><span class="s1">String</span><span class="s3">&gt; </span><span class="s1">toCombo </span><span class="s3">= </span><span class="s2">new </span><span class="s1">ComboBox</span><span class="s3">&lt;&gt;();</span>
+        <span class="s2">for </span><span class="s3">(</span><span class="s1">Hub hub </span><span class="s3">: </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getVertices</span><span class="s3">()) {</span>
+            <span class="s1">fromCombo</span><span class="s3">.</span><span class="s1">getItems</span><span class="s3">().</span><span class="s1">add</span><span class="s3">(</span><span class="s1">hub</span><span class="s3">.</span><span class="s1">getName</span><span class="s3">());</span>
+            <span class="s1">toCombo</span><span class="s3">.</span><span class="s1">getItems</span><span class="s3">().</span><span class="s1">add</span><span class="s3">(</span><span class="s1">hub</span><span class="s3">.</span><span class="s1">getName</span><span class="s3">());</span>
+        <span class="s3">}</span>
+
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Label</span><span class="s3">(</span><span class="s4">&quot;Hub A:&quot;</span><span class="s3">), </span><span class="s5">0</span><span class="s3">, </span><span class="s5">0</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s1">fromCombo</span><span class="s3">, </span><span class="s5">1</span><span class="s3">, </span><span class="s5">0</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Label</span><span class="s3">(</span><span class="s4">&quot;Hub B:&quot;</span><span class="s3">), </span><span class="s5">0</span><span class="s3">, </span><span class="s5">1</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s1">toCombo</span><span class="s3">, </span><span class="s5">1</span><span class="s3">, </span><span class="s5">1</span><span class="s3">);</span>
+
+        <span class="s1">Button removeBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Remove&quot;</span><span class="s3">);</span>
+        <span class="s1">Button cancelBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Cancel&quot;</span><span class="s3">);</span>
+
+        <span class="s1">removeBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; </span><span class="s3">{</span>
+            <span class="s1">String fromName </span><span class="s3">= </span><span class="s1">fromCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">();</span>
+            <span class="s1">String toName </span><span class="s3">= </span><span class="s1">toCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">();</span>
+            <span class="s2">if </span><span class="s3">(</span><span class="s1">fromName </span><span class="s3">== </span><span class="s2">null </span><span class="s3">|| </span><span class="s1">toName </span><span class="s3">== </span><span class="s2">null</span><span class="s3">) {</span>
+                <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Please select both hubs!&quot;</span><span class="s3">);</span>
+                <span class="s2">return</span><span class="s3">;</span>
+            <span class="s3">}</span>
+            <span class="s2">if </span><span class="s3">(</span><span class="s1">fromName</span><span class="s3">.</span><span class="s1">equals</span><span class="s3">(</span><span class="s1">toName</span><span class="s3">)) {</span>
+                <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Cannot remove a self-loop route!&quot;</span><span class="s3">);</span>
+                <span class="s2">return</span><span class="s3">;</span>
+            <span class="s3">}</span>
+
+            <span class="s2">int </span><span class="s1">fromIndex </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getIndex</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Hub</span><span class="s3">(</span><span class="s1">fromName</span><span class="s3">));</span>
+            <span class="s2">int </span><span class="s1">toIndex </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getIndex</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Hub</span><span class="s3">(</span><span class="s1">toName</span><span class="s3">));</span>
+            <span class="s2">boolean </span><span class="s1">removed </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">removeEdge</span><span class="s3">(</span><span class="s1">fromIndex</span><span class="s3">, </span><span class="s1">toIndex</span><span class="s3">);</span>
+            <span class="s2">if </span><span class="s3">(</span><span class="s1">removed</span><span class="s3">) {</span>
+                <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Success&quot;</span><span class="s3">, </span><span class="s4">&quot;Route removed successfully!&quot;</span><span class="s3">);</span>
+            <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+                <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Route does not exist!&quot;</span><span class="s3">);</span>
+            <span class="s3">}</span>
+            <span class="s1">dialog</span><span class="s3">.</span><span class="s1">close</span><span class="s3">();</span>
+        <span class="s3">});</span>
+
+        <span class="s1">cancelBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; dialog</span><span class="s3">.</span><span class="s1">close</span><span class="s3">());</span>
+
+        <span class="s1">HBox buttonBox </span><span class="s3">= </span><span class="s2">new </span><span class="s1">HBox</span><span class="s3">(</span><span class="s5">10</span><span class="s3">, </span><span class="s1">removeBtn</span><span class="s3">, </span><span class="s1">cancelBtn</span><span class="s3">);</span>
+        <span class="s1">grid</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s1">buttonBox</span><span class="s3">, </span><span class="s5">1</span><span class="s3">, </span><span class="s5">2</span><span class="s3">);</span>
+
+        <span class="s1">dialog</span><span class="s3">.</span><span class="s1">setScene</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Scene</span><span class="s3">(</span><span class="s1">grid</span><span class="s3">, </span><span class="s5">350</span><span class="s3">, </span><span class="s5">200</span><span class="s3">));</span>
+        <span class="s1">dialog</span><span class="s3">.</span><span class="s1">showAndWait</span><span class="s3">();</span>
+    <span class="s3">}</span>
+
+
+    <span class="s2">private void </span><span class="s1">showTraversalGraph</span><span class="s3">() {</span>
+        <span class="s2">if </span><span class="s3">(</span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getSize</span><span class="s3">() == </span><span class="s5">0</span><span class="s3">) {</span>
+            <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;No hubs in the graph!&quot;</span><span class="s3">);</span>
+            <span class="s2">return</span><span class="s3">;</span>
+        <span class="s3">}</span>
+        
+        <span class="s1">Stage graphStage </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Stage</span><span class="s3">();</span>
+        <span class="s1">graphStage</span><span class="s3">.</span><span class="s1">setTitle</span><span class="s3">(</span><span class="s4">&quot;Graph Network Visualization&quot;</span><span class="s3">);</span>
+        
+        <span class="s1">BorderPane borderPane </span><span class="s3">= </span><span class="s2">new </span><span class="s1">BorderPane</span><span class="s3">();</span>
+        
+        <span class="s0">// Create graph view</span>
+        <span class="s1">graphView </span><span class="s3">= </span><span class="s2">new </span><span class="s1">GraphView</span><span class="s3">(</span><span class="s1">graph</span><span class="s3">);</span>
+        <span class="s1">borderPane</span><span class="s3">.</span><span class="s1">setCenter</span><span class="s3">(</span><span class="s1">graphView</span><span class="s3">);</span>
+        
+        <span class="s0">// Create control panel</span>
+        <span class="s1">VBox controlPanel </span><span class="s3">= </span><span class="s2">new </span><span class="s1">VBox</span><span class="s3">(</span><span class="s5">10</span><span class="s3">);</span>
+        <span class="s1">controlPanel</span><span class="s3">.</span><span class="s1">setPadding</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Insets</span><span class="s3">(</span><span class="s5">10</span><span class="s3">));</span>
+        
+        <span class="s1">ComboBox</span><span class="s3">&lt;</span><span class="s1">String</span><span class="s3">&gt; </span><span class="s1">startCombo </span><span class="s3">= </span><span class="s2">new </span><span class="s1">ComboBox</span><span class="s3">&lt;&gt;();</span>
+        <span class="s1">ComboBox</span><span class="s3">&lt;</span><span class="s1">String</span><span class="s3">&gt; </span><span class="s1">endCombo </span><span class="s3">= </span><span class="s2">new </span><span class="s1">ComboBox</span><span class="s3">&lt;&gt;();</span>
+        <span class="s1">List</span><span class="s3">&lt;</span><span class="s1">Hub</span><span class="s3">&gt; </span><span class="s1">vertices </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getVertices</span><span class="s3">();</span>
+        <span class="s2">for </span><span class="s3">(</span><span class="s1">Hub hub </span><span class="s3">: </span><span class="s1">vertices</span><span class="s3">) {</span>
+            <span class="s1">startCombo</span><span class="s3">.</span><span class="s1">getItems</span><span class="s3">().</span><span class="s1">add</span><span class="s3">(</span><span class="s1">hub</span><span class="s3">.</span><span class="s1">getName</span><span class="s3">());</span>
+            <span class="s1">endCombo</span><span class="s3">.</span><span class="s1">getItems</span><span class="s3">().</span><span class="s1">add</span><span class="s3">(</span><span class="s1">hub</span><span class="s3">.</span><span class="s1">getName</span><span class="s3">());</span>
+        <span class="s3">}</span>
+        
+        <span class="s1">Button dfsBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;DFS Traversal&quot;</span><span class="s3">);</span>
+        <span class="s1">Button ucsBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;UCS (Uniform Cost Search)&quot;</span><span class="s3">);</span>
+        <span class="s1">Button refreshBtn </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Button</span><span class="s3">(</span><span class="s4">&quot;Refresh Graph&quot;</span><span class="s3">);</span>
+        
+        <span class="s0">//DFS</span>
+        <span class="s1">dfsBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; </span><span class="s3">{</span>
+            <span class="s2">if </span><span class="s3">(</span><span class="s1">startCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">() != </span><span class="s2">null </span><span class="s3">&amp;&amp; </span><span class="s1">endCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">() != </span><span class="s2">null</span><span class="s3">) {</span>
+                <span class="s2">int </span><span class="s1">startIndex </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getIndex</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Hub</span><span class="s3">(</span><span class="s1">startCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">()));</span>
+                <span class="s2">int </span><span class="s1">endIndex </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getIndex</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Hub</span><span class="s3">(</span><span class="s1">endCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">()));</span>
+                <span class="s1">AbstractGraph</span><span class="s3">&lt;</span><span class="s1">Hub</span><span class="s3">&gt;.</span><span class="s1">Tree tree </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">dfsToTarget</span><span class="s3">(</span><span class="s1">startIndex</span><span class="s3">, </span><span class="s1">endIndex</span><span class="s3">);</span>
+                <span class="s1">showTraversalResult</span><span class="s3">(</span><span class="s4">&quot;DFS to Target&quot;</span><span class="s3">, </span><span class="s1">tree</span><span class="s3">, </span><span class="s1">startCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">(), </span><span class="s1">endCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">());</span>
+                
+                <span class="s0">// Highlight the traversal path</span>
+                <span class="s1">graphView</span><span class="s3">.</span><span class="s1">getChildren</span><span class="s3">().</span><span class="s1">clear</span><span class="s3">();</span>
+                <span class="s1">graphView </span><span class="s3">= </span><span class="s2">new </span><span class="s1">GraphView</span><span class="s3">(</span><span class="s1">graph</span><span class="s3">);</span>
+                <span class="s1">graphView</span><span class="s3">.</span><span class="s1">highlightTraversal</span><span class="s3">(</span><span class="s1">tree</span><span class="s3">.</span><span class="s1">getSearchOrder</span><span class="s3">(), </span><span class="s1">graph</span><span class="s3">);</span>
+                <span class="s1">borderPane</span><span class="s3">.</span><span class="s1">setCenter</span><span class="s3">(</span><span class="s1">graphView</span><span class="s3">);</span>
+            <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+                <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Please select both start and end hubs!&quot;</span><span class="s3">);</span>
+            <span class="s3">}</span>
+        <span class="s3">});</span>
+        
+        <span class="s0">//UCS</span>
+        <span class="s1">ucsBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; </span><span class="s3">{</span>
+            <span class="s2">if </span><span class="s3">(</span><span class="s1">startCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">() != </span><span class="s2">null </span><span class="s3">&amp;&amp; </span><span class="s1">endCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">() != </span><span class="s2">null</span><span class="s3">) {</span>
+                <span class="s2">int </span><span class="s1">startIndex </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getIndex</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Hub</span><span class="s3">(</span><span class="s1">startCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">()));</span>
+                <span class="s2">int </span><span class="s1">endIndex </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getIndex</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Hub</span><span class="s3">(</span><span class="s1">endCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">()));</span>
+                <span class="s1">AbstractGraph</span><span class="s3">&lt;</span><span class="s1">Hub</span><span class="s3">&gt;.</span><span class="s1">Tree tree </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">findShortestDistancePath</span><span class="s3">(</span><span class="s1">startIndex</span><span class="s3">, </span><span class="s1">endIndex</span><span class="s3">);</span>
+                <span class="s1">showTraversalResult</span><span class="s3">(</span><span class="s4">&quot;UCS (Uniform Cost Search)&quot;</span><span class="s3">, </span><span class="s1">tree</span><span class="s3">, </span><span class="s1">startCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">(), </span><span class="s1">endCombo</span><span class="s3">.</span><span class="s1">getValue</span><span class="s3">());</span>
+                
+                <span class="s0">// Highlight the traversal path</span>
+                <span class="s1">graphView</span><span class="s3">.</span><span class="s1">getChildren</span><span class="s3">().</span><span class="s1">clear</span><span class="s3">();</span>
+                <span class="s1">graphView </span><span class="s3">= </span><span class="s2">new </span><span class="s1">GraphView</span><span class="s3">(</span><span class="s1">graph</span><span class="s3">);</span>
+                <span class="s1">graphView</span><span class="s3">.</span><span class="s1">highlightTraversal</span><span class="s3">(</span><span class="s1">tree</span><span class="s3">.</span><span class="s1">getSearchOrder</span><span class="s3">(), </span><span class="s1">graph</span><span class="s3">);</span>
+                <span class="s1">borderPane</span><span class="s3">.</span><span class="s1">setCenter</span><span class="s3">(</span><span class="s1">graphView</span><span class="s3">);</span>
+            <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+                <span class="s1">showAlert</span><span class="s3">(</span><span class="s4">&quot;Error&quot;</span><span class="s3">, </span><span class="s4">&quot;Please select both start and end hubs!&quot;</span><span class="s3">);</span>
+            <span class="s3">}</span>
+        <span class="s3">});</span>
+        
+        <span class="s1">refreshBtn</span><span class="s3">.</span><span class="s1">setOnAction</span><span class="s3">(</span><span class="s1">e -&gt; </span><span class="s3">{</span>
+            <span class="s0">// Refresh the graph view</span>
+            <span class="s1">graphView</span><span class="s3">.</span><span class="s1">getChildren</span><span class="s3">().</span><span class="s1">clear</span><span class="s3">();</span>
+            <span class="s1">graphView </span><span class="s3">= </span><span class="s2">new </span><span class="s1">GraphView</span><span class="s3">(</span><span class="s1">graph</span><span class="s3">);</span>
+            <span class="s1">borderPane</span><span class="s3">.</span><span class="s1">setCenter</span><span class="s3">(</span><span class="s1">graphView</span><span class="s3">);</span>
+        <span class="s3">});</span>
+        
+        <span class="s1">controlPanel</span><span class="s3">.</span><span class="s1">getChildren</span><span class="s3">().</span><span class="s1">addAll</span><span class="s3">(</span>
+            <span class="s2">new </span><span class="s1">Label</span><span class="s3">(</span><span class="s4">&quot;Select Starting Hub:&quot;</span><span class="s3">),</span>
+            <span class="s1">startCombo</span><span class="s3">,</span>
+            <span class="s2">new </span><span class="s1">Label</span><span class="s3">(</span><span class="s4">&quot;Select Ending Hub:&quot;</span><span class="s3">),</span>
+            <span class="s1">endCombo</span><span class="s3">,</span>
+            <span class="s1">dfsBtn</span><span class="s3">,</span>
+            <span class="s1">ucsBtn</span><span class="s3">,</span>
+            <span class="s1">refreshBtn</span>
+        <span class="s3">);</span>
+        
+        <span class="s1">borderPane</span><span class="s3">.</span><span class="s1">setRight</span><span class="s3">(</span><span class="s1">controlPanel</span><span class="s3">);</span>
+        
+        <span class="s1">Scene scene </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Scene</span><span class="s3">(</span><span class="s1">borderPane</span><span class="s3">, </span><span class="s5">800</span><span class="s3">, </span><span class="s5">600</span><span class="s3">);</span>
+        <span class="s1">graphStage</span><span class="s3">.</span><span class="s1">setScene</span><span class="s3">(</span><span class="s1">scene</span><span class="s3">);</span>
+        <span class="s1">graphStage</span><span class="s3">.</span><span class="s1">show</span><span class="s3">();</span>
+    <span class="s3">}</span>
+    
+    <span class="s2">private void </span><span class="s1">showTraversalResult</span><span class="s3">(</span><span class="s1">String title</span><span class="s3">, </span><span class="s1">AbstractGraph</span><span class="s3">&lt;</span><span class="s1">Hub</span><span class="s3">&gt;.</span><span class="s1">Tree tree</span><span class="s3">, </span><span class="s1">String startHub</span><span class="s3">, </span><span class="s1">String endHub</span><span class="s3">) {</span>
+        <span class="s1">Stage resultStage </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Stage</span><span class="s3">();</span>
+        <span class="s1">resultStage</span><span class="s3">.</span><span class="s1">setTitle</span><span class="s3">(</span><span class="s1">title</span><span class="s3">);</span>
+        
+        <span class="s1">VBox resultBox </span><span class="s3">= </span><span class="s2">new </span><span class="s1">VBox</span><span class="s3">(</span><span class="s5">10</span><span class="s3">);</span>
+        <span class="s1">resultBox</span><span class="s3">.</span><span class="s1">setPadding</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Insets</span><span class="s3">(</span><span class="s5">20</span><span class="s3">));</span>
+        
+        <span class="s1">TextArea resultArea </span><span class="s3">= </span><span class="s2">new </span><span class="s1">TextArea</span><span class="s3">();</span>
+        <span class="s1">resultArea</span><span class="s3">.</span><span class="s1">setEditable</span><span class="s3">(</span><span class="s2">false</span><span class="s3">);</span>
+        <span class="s1">resultArea</span><span class="s3">.</span><span class="s1">setPrefRowCount</span><span class="s3">(</span><span class="s5">15</span><span class="s3">);</span>
+        <span class="s1">resultArea</span><span class="s3">.</span><span class="s1">setPrefColumnCount</span><span class="s3">(</span><span class="s5">50</span><span class="s3">);</span>
+        
+        <span class="s1">StringBuilder sb </span><span class="s3">= </span><span class="s2">new </span><span class="s1">StringBuilder</span><span class="s3">();</span>
+        <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s1">title</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; Results:</span><span class="s2">\n\n</span><span class="s4">&quot;</span><span class="s3">);</span>
+        <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;Start Hub: &quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">startHub</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">&quot;</span><span class="s3">);</span>
+        <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;End Hub: &quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">endHub</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">&quot;</span><span class="s3">);</span>
+        <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;Search Order: &quot;</span><span class="s3">);</span>
+        
+        <span class="s1">List</span><span class="s3">&lt;</span><span class="s1">Integer</span><span class="s3">&gt; </span><span class="s1">searchOrder </span><span class="s3">= </span><span class="s1">tree</span><span class="s3">.</span><span class="s1">getSearchOrder</span><span class="s3">();</span>
+        <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">i </span><span class="s3">= </span><span class="s5">0</span><span class="s3">; </span><span class="s1">i </span><span class="s3">&lt; </span><span class="s1">searchOrder</span><span class="s3">.</span><span class="s1">size</span><span class="s3">(); </span><span class="s1">i</span><span class="s3">++) {</span>
+            <span class="s1">Hub hub </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getVertex</span><span class="s3">(</span><span class="s1">searchOrder</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s1">i</span><span class="s3">));</span>
+            <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s1">hub</span><span class="s3">.</span><span class="s1">getName</span><span class="s3">());</span>
+            <span class="s2">if </span><span class="s3">(</span><span class="s1">i </span><span class="s3">&lt; </span><span class="s1">searchOrder</span><span class="s3">.</span><span class="s1">size</span><span class="s3">() - </span><span class="s5">1</span><span class="s3">) {</span>
+                <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; -&gt; &quot;</span><span class="s3">);</span>
+            <span class="s3">}</span>
+        <span class="s3">}</span>
+        <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n\n</span><span class="s4">Number of vertices found: &quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">tree</span><span class="s3">.</span><span class="s1">getNumberOfVerticesFound</span><span class="s3">());</span>
+        
+        <span class="s0">// Check if end hub was reached</span>
+        <span class="s2">boolean </span><span class="s1">endHubReached </span><span class="s3">= </span><span class="s2">false</span><span class="s3">;</span>
+        <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">i </span><span class="s3">= </span><span class="s5">0</span><span class="s3">; </span><span class="s1">i </span><span class="s3">&lt; </span><span class="s1">searchOrder</span><span class="s3">.</span><span class="s1">size</span><span class="s3">(); </span><span class="s1">i</span><span class="s3">++) {</span>
+            <span class="s1">Hub hub </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getVertex</span><span class="s3">(</span><span class="s1">searchOrder</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s1">i</span><span class="s3">));</span>
+            <span class="s2">if </span><span class="s3">(</span><span class="s1">hub</span><span class="s3">.</span><span class="s1">getName</span><span class="s3">().</span><span class="s1">equals</span><span class="s3">(</span><span class="s1">endHub</span><span class="s3">)) {</span>
+                <span class="s1">endHubReached </span><span class="s3">= </span><span class="s2">true</span><span class="s3">;</span>
+                <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">End hub reached at position: &quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">i </span><span class="s3">+ </span><span class="s5">1</span><span class="s3">);</span>
+                <span class="s2">break</span><span class="s3">;</span>
+            <span class="s3">}</span>
+        <span class="s3">}</span>
+        
+        <span class="s2">if </span><span class="s3">(!</span><span class="s1">endHubReached</span><span class="s3">) {</span>
+            <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">End hub was not reached in this traversal.&quot;</span><span class="s3">);</span>
+        <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+            <span class="s0">// Show the path from start to end</span>
+            <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n\n</span><span class="s4">Path from &quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">startHub</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; to &quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">endHub</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;:&quot;</span><span class="s3">);</span>
+            <span class="s1">List</span><span class="s3">&lt;</span><span class="s1">Hub</span><span class="s3">&gt; </span><span class="s1">path </span><span class="s3">= </span><span class="s1">tree</span><span class="s3">.</span><span class="s1">getPath</span><span class="s3">(</span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getIndex</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Hub</span><span class="s3">(</span><span class="s1">endHub</span><span class="s3">)));</span>
+            <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">i </span><span class="s3">= </span><span class="s1">path</span><span class="s3">.</span><span class="s1">size</span><span class="s3">() - </span><span class="s5">1</span><span class="s3">; </span><span class="s1">i </span><span class="s3">&gt;= </span><span class="s5">0</span><span class="s3">; </span><span class="s1">i</span><span class="s3">--) {</span>
+                <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; &quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">path</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s1">i</span><span class="s3">).</span><span class="s1">getName</span><span class="s3">());</span>
+                <span class="s2">if </span><span class="s3">(</span><span class="s1">i </span><span class="s3">&gt; </span><span class="s5">0</span><span class="s3">) {</span>
+                    <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; -&gt;&quot;</span><span class="s3">);</span>
+                <span class="s3">}</span>
+            <span class="s3">}</span>
+        <span class="s3">}</span>
+        
+        <span class="s1">resultArea</span><span class="s3">.</span><span class="s1">setText</span><span class="s3">(</span><span class="s1">sb</span><span class="s3">.</span><span class="s1">toString</span><span class="s3">());</span>
+        <span class="s1">resultBox</span><span class="s3">.</span><span class="s1">getChildren</span><span class="s3">().</span><span class="s1">add</span><span class="s3">(</span><span class="s1">resultArea</span><span class="s3">);</span>
+        
+        <span class="s1">Scene scene </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Scene</span><span class="s3">(</span><span class="s1">resultBox</span><span class="s3">, </span><span class="s5">500</span><span class="s3">, </span><span class="s5">400</span><span class="s3">);</span>
+        <span class="s1">resultStage</span><span class="s3">.</span><span class="s1">setScene</span><span class="s3">(</span><span class="s1">scene</span><span class="s3">);</span>
+        <span class="s1">resultStage</span><span class="s3">.</span><span class="s1">show</span><span class="s3">();</span>
+    <span class="s3">}</span>
+    
+    <span class="s0">// result window </span>
+    <span class="s2">private void </span><span class="s1">showAllPathsResult</span><span class="s3">(</span><span class="s1">String startHub</span><span class="s3">, </span><span class="s1">String endHub</span><span class="s3">) {</span>
+        <span class="s1">Stage resultStage </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Stage</span><span class="s3">(); </span><span class="s0">// create a new window to show the result</span>
+        <span class="s1">resultStage</span><span class="s3">.</span><span class="s1">setTitle</span><span class="s3">(</span><span class="s4">&quot;All Possible Paths&quot;</span><span class="s3">);</span>
+        
+        <span class="s1">VBox resultBox </span><span class="s3">= </span><span class="s2">new </span><span class="s1">VBox</span><span class="s3">(</span><span class="s5">10</span><span class="s3">);</span>
+        <span class="s1">resultBox</span><span class="s3">.</span><span class="s1">setPadding</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Insets</span><span class="s3">(</span><span class="s5">20</span><span class="s3">));</span>
+        
+        <span class="s1">TextArea resultArea </span><span class="s3">= </span><span class="s2">new </span><span class="s1">TextArea</span><span class="s3">();</span>
+        <span class="s1">resultArea</span><span class="s3">.</span><span class="s1">setEditable</span><span class="s3">(</span><span class="s2">false</span><span class="s3">);</span>
+        <span class="s1">resultArea</span><span class="s3">.</span><span class="s1">setPrefRowCount</span><span class="s3">(</span><span class="s5">20</span><span class="s3">);</span>
+        <span class="s1">resultArea</span><span class="s3">.</span><span class="s1">setPrefColumnCount</span><span class="s3">(</span><span class="s5">60</span><span class="s3">);</span>
+        
+        <span class="s1">StringBuilder sb </span><span class="s3">= </span><span class="s2">new </span><span class="s1">StringBuilder</span><span class="s3">();</span>
+        <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;All Possible Paths Results:</span><span class="s2">\n\n</span><span class="s4">&quot;</span><span class="s3">);</span>
+        <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;Start Hub: &quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">startHub</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">&quot;</span><span class="s3">);</span>
+        <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;End Hub: &quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">endHub</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n\n</span><span class="s4">&quot;</span><span class="s3">);</span>
+        
+        <span class="s2">int </span><span class="s1">startIndex </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getIndex</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Hub</span><span class="s3">(</span><span class="s1">startHub</span><span class="s3">));</span>
+        <span class="s2">int </span><span class="s1">endIndex </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getIndex</span><span class="s3">(</span><span class="s2">new </span><span class="s1">Hub</span><span class="s3">(</span><span class="s1">endHub</span><span class="s3">));</span>
+        <span class="s1">List</span><span class="s3">&lt;</span><span class="s1">List</span><span class="s3">&lt;</span><span class="s1">Integer</span><span class="s3">&gt;&gt; </span><span class="s1">allPaths </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">findAllPaths</span><span class="s3">(</span><span class="s1">startIndex</span><span class="s3">, </span><span class="s1">endIndex</span><span class="s3">);</span>
+        
+        <span class="s2">if </span><span class="s3">(</span><span class="s1">allPaths</span><span class="s3">.</span><span class="s1">isEmpty</span><span class="s3">()) {</span>
+            <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;No paths found between &quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">startHub</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; and &quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">endHub</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;.&quot;</span><span class="s3">);</span>
+        <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+            <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;Found &quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">allPaths</span><span class="s3">.</span><span class="s1">size</span><span class="s3">()).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; path(s):</span><span class="s2">\n\n</span><span class="s4">&quot;</span><span class="s3">);</span>
+            
+            <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">i </span><span class="s3">= </span><span class="s5">0</span><span class="s3">; </span><span class="s1">i </span><span class="s3">&lt; </span><span class="s1">allPaths</span><span class="s3">.</span><span class="s1">size</span><span class="s3">(); </span><span class="s1">i</span><span class="s3">++) {</span>
+                <span class="s1">List</span><span class="s3">&lt;</span><span class="s1">Integer</span><span class="s3">&gt; </span><span class="s1">path </span><span class="s3">= </span><span class="s1">allPaths</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s1">i</span><span class="s3">);</span>
+                <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;Path &quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">i </span><span class="s3">+ </span><span class="s5">1</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; (&quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">path</span><span class="s3">.</span><span class="s1">size</span><span class="s3">() - </span><span class="s5">1</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; hops): &quot;</span><span class="s3">);</span>
+                
+                <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">j </span><span class="s3">= </span><span class="s5">0</span><span class="s3">; </span><span class="s1">j </span><span class="s3">&lt; </span><span class="s1">path</span><span class="s3">.</span><span class="s1">size</span><span class="s3">(); </span><span class="s1">j</span><span class="s3">++) {</span>
+                    <span class="s1">Hub hub </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getVertex</span><span class="s3">(</span><span class="s1">path</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s1">j</span><span class="s3">));</span>
+                    <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s1">hub</span><span class="s3">.</span><span class="s1">getName</span><span class="s3">());</span>
+                    <span class="s2">if </span><span class="s3">(</span><span class="s1">j </span><span class="s3">&lt; </span><span class="s1">path</span><span class="s3">.</span><span class="s1">size</span><span class="s3">() - </span><span class="s5">1</span><span class="s3">) {</span>
+                        <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; -&gt; &quot;</span><span class="s3">);</span>
+                    <span class="s3">}</span>
+                <span class="s3">}</span>
+                <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">&quot;</span><span class="s3">);</span>
+                
+                <span class="s0">// calculate total distance existing path</span>
+                <span class="s2">double </span><span class="s1">totalDistance </span><span class="s3">= </span><span class="s5">0</span><span class="s3">;</span>
+                <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">j </span><span class="s3">= </span><span class="s5">0</span><span class="s3">; </span><span class="s1">j </span><span class="s3">&lt; </span><span class="s1">path</span><span class="s3">.</span><span class="s1">size</span><span class="s3">() - </span><span class="s5">1</span><span class="s3">; </span><span class="s1">j</span><span class="s3">++) {</span>
+                    <span class="s1">totalDistance </span><span class="s3">+= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getWeight</span><span class="s3">(</span><span class="s1">path</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s1">j</span><span class="s3">), </span><span class="s1">path</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s1">j </span><span class="s3">+ </span><span class="s5">1</span><span class="s3">));</span>
+                <span class="s3">}</span>
+                <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;Total Distance: &quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">String</span><span class="s3">.</span><span class="s1">format</span><span class="s3">(</span><span class="s4">&quot;%.1f&quot;</span><span class="s3">, </span><span class="s1">totalDistance</span><span class="s3">)).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; km</span><span class="s2">\n\n</span><span class="s4">&quot;</span><span class="s3">);</span>
+            <span class="s3">}</span>
+            
+            <span class="s0">// find shortest path by hops</span>
+            <span class="s1">List</span><span class="s3">&lt;</span><span class="s1">Integer</span><span class="s3">&gt; </span><span class="s1">shortestByHops </span><span class="s3">= </span><span class="s1">allPaths</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s5">0</span><span class="s3">);</span>
+            <span class="s2">for </span><span class="s3">(</span><span class="s1">List</span><span class="s3">&lt;</span><span class="s1">Integer</span><span class="s3">&gt; </span><span class="s1">path </span><span class="s3">: </span><span class="s1">allPaths</span><span class="s3">) {</span>
+                <span class="s2">if </span><span class="s3">(</span><span class="s1">path</span><span class="s3">.</span><span class="s1">size</span><span class="s3">() &lt; </span><span class="s1">shortestByHops</span><span class="s3">.</span><span class="s1">size</span><span class="s3">()) {</span>
+                    <span class="s1">shortestByHops </span><span class="s3">= </span><span class="s1">path</span><span class="s3">;</span>
+                <span class="s3">}</span>
+            <span class="s3">}</span>
+            
+            <span class="s0">// find shortest path by distance</span>
+            <span class="s1">List</span><span class="s3">&lt;</span><span class="s1">Integer</span><span class="s3">&gt; </span><span class="s1">shortestByDistance </span><span class="s3">= </span><span class="s1">allPaths</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s5">0</span><span class="s3">);</span>
+            <span class="s2">double </span><span class="s1">minDistance </span><span class="s3">= </span><span class="s1">Double</span><span class="s3">.</span><span class="s1">MAX_VALUE</span><span class="s3">;</span>
+            <span class="s2">for </span><span class="s3">(</span><span class="s1">List</span><span class="s3">&lt;</span><span class="s1">Integer</span><span class="s3">&gt; </span><span class="s1">path </span><span class="s3">: </span><span class="s1">allPaths</span><span class="s3">) {</span>
+                <span class="s2">double </span><span class="s1">totalDistance </span><span class="s3">= </span><span class="s5">0</span><span class="s3">;</span>
+                <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">j </span><span class="s3">= </span><span class="s5">0</span><span class="s3">; </span><span class="s1">j </span><span class="s3">&lt; </span><span class="s1">path</span><span class="s3">.</span><span class="s1">size</span><span class="s3">() - </span><span class="s5">1</span><span class="s3">; </span><span class="s1">j</span><span class="s3">++) {</span>
+                    <span class="s1">totalDistance </span><span class="s3">+= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getWeight</span><span class="s3">(</span><span class="s1">path</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s1">j</span><span class="s3">), </span><span class="s1">path</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s1">j </span><span class="s3">+ </span><span class="s5">1</span><span class="s3">));</span>
+                <span class="s3">}</span>
+                <span class="s2">if </span><span class="s3">(</span><span class="s1">totalDistance </span><span class="s3">&lt; </span><span class="s1">minDistance</span><span class="s3">) {</span>
+                    <span class="s1">minDistance </span><span class="s3">= </span><span class="s1">totalDistance</span><span class="s3">;</span>
+                    <span class="s1">shortestByDistance </span><span class="s3">= </span><span class="s1">path</span><span class="s3">;</span>
+                <span class="s3">}</span>
+            <span class="s3">}</span>
+            
+            <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;Shortest path by hops: &quot;</span><span class="s3">);</span>
+            <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">j </span><span class="s3">= </span><span class="s5">0</span><span class="s3">; </span><span class="s1">j </span><span class="s3">&lt; </span><span class="s1">shortestByHops</span><span class="s3">.</span><span class="s1">size</span><span class="s3">(); </span><span class="s1">j</span><span class="s3">++) {</span>
+                <span class="s1">Hub hub </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getVertex</span><span class="s3">(</span><span class="s1">shortestByHops</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s1">j</span><span class="s3">));</span>
+                <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s1">hub</span><span class="s3">.</span><span class="s1">getName</span><span class="s3">());</span>
+                <span class="s2">if </span><span class="s3">(</span><span class="s1">j </span><span class="s3">&lt; </span><span class="s1">shortestByHops</span><span class="s3">.</span><span class="s1">size</span><span class="s3">() - </span><span class="s5">1</span><span class="s3">) {</span>
+                    <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; -&gt; &quot;</span><span class="s3">);</span>
+                <span class="s3">}</span>
+            <span class="s3">}</span>
+            <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; (&quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">shortestByHops</span><span class="s3">.</span><span class="s1">size</span><span class="s3">() - </span><span class="s5">1</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; hops)</span><span class="s2">\n</span><span class="s4">&quot;</span><span class="s3">);</span>
+            
+            <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot;Shortest path by distance: &quot;</span><span class="s3">);</span>
+            <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">j </span><span class="s3">= </span><span class="s5">0</span><span class="s3">; </span><span class="s1">j </span><span class="s3">&lt; </span><span class="s1">shortestByDistance</span><span class="s3">.</span><span class="s1">size</span><span class="s3">(); </span><span class="s1">j</span><span class="s3">++) {</span>
+                <span class="s1">Hub hub </span><span class="s3">= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getVertex</span><span class="s3">(</span><span class="s1">shortestByDistance</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s1">j</span><span class="s3">));</span>
+                <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s1">hub</span><span class="s3">.</span><span class="s1">getName</span><span class="s3">());</span>
+                <span class="s2">if </span><span class="s3">(</span><span class="s1">j </span><span class="s3">&lt; </span><span class="s1">shortestByDistance</span><span class="s3">.</span><span class="s1">size</span><span class="s3">() - </span><span class="s5">1</span><span class="s3">) {</span>
+                    <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; -&gt; &quot;</span><span class="s3">);</span>
+                <span class="s3">}</span>
+            <span class="s3">}</span>
+            <span class="s2">double </span><span class="s1">totalDistance </span><span class="s3">= </span><span class="s5">0</span><span class="s3">;</span>
+            <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">j </span><span class="s3">= </span><span class="s5">0</span><span class="s3">; </span><span class="s1">j </span><span class="s3">&lt; </span><span class="s1">shortestByDistance</span><span class="s3">.</span><span class="s1">size</span><span class="s3">() - </span><span class="s5">1</span><span class="s3">; </span><span class="s1">j</span><span class="s3">++) {</span>
+                <span class="s1">totalDistance </span><span class="s3">+= </span><span class="s1">graph</span><span class="s3">.</span><span class="s1">getWeight</span><span class="s3">(</span><span class="s1">shortestByDistance</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s1">j</span><span class="s3">), </span><span class="s1">shortestByDistance</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s1">j </span><span class="s3">+ </span><span class="s5">1</span><span class="s3">));</span>
+            <span class="s3">}</span>
+            <span class="s1">sb</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; (&quot;</span><span class="s3">).</span><span class="s1">append</span><span class="s3">(</span><span class="s1">String</span><span class="s3">.</span><span class="s1">format</span><span class="s3">(</span><span class="s4">&quot;%.1f&quot;</span><span class="s3">, </span><span class="s1">totalDistance</span><span class="s3">)).</span><span class="s1">append</span><span class="s3">(</span><span class="s4">&quot; km)</span><span class="s2">\n</span><span class="s4">&quot;</span><span class="s3">);</span>
+        <span class="s3">}</span>
+        
+        <span class="s1">resultArea</span><span class="s3">.</span><span class="s1">setText</span><span class="s3">(</span><span class="s1">sb</span><span class="s3">.</span><span class="s1">toString</span><span class="s3">());</span>
+        <span class="s1">resultBox</span><span class="s3">.</span><span class="s1">getChildren</span><span class="s3">().</span><span class="s1">add</span><span class="s3">(</span><span class="s1">resultArea</span><span class="s3">);</span>
+        
+        <span class="s1">Scene scene </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Scene</span><span class="s3">(</span><span class="s1">resultBox</span><span class="s3">, </span><span class="s5">600</span><span class="s3">, </span><span class="s5">500</span><span class="s3">);</span>
+        <span class="s1">resultStage</span><span class="s3">.</span><span class="s1">setScene</span><span class="s3">(</span><span class="s1">scene</span><span class="s3">);</span>
+        <span class="s1">resultStage</span><span class="s3">.</span><span class="s1">show</span><span class="s3">();</span>
+    <span class="s3">}</span>
+    
+    <span class="s2">private void </span><span class="s1">showAlert</span><span class="s3">(</span><span class="s1">String title</span><span class="s3">, </span><span class="s1">String message</span><span class="s3">) {</span>
+        <span class="s1">Alert alert </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Alert</span><span class="s3">(</span><span class="s1">Alert</span><span class="s3">.</span><span class="s1">AlertType</span><span class="s3">.</span><span class="s1">INFORMATION</span><span class="s3">);</span>
+        <span class="s1">alert</span><span class="s3">.</span><span class="s1">setTitle</span><span class="s3">(</span><span class="s1">title</span><span class="s3">);</span>
+        <span class="s1">alert</span><span class="s3">.</span><span class="s1">setHeaderText</span><span class="s3">(</span><span class="s2">null</span><span class="s3">);</span>
+        <span class="s1">alert</span><span class="s3">.</span><span class="s1">setContentText</span><span class="s3">(</span><span class="s1">message</span><span class="s3">);</span>
+        <span class="s1">alert</span><span class="s3">.</span><span class="s1">showAndWait</span><span class="s3">();</span>
+    <span class="s3">}</span>
+    
+    <span class="s2">public static void </span><span class="s1">main</span><span class="s3">(</span><span class="s1">String</span><span class="s3">[] </span><span class="s1">args</span><span class="s3">) {</span>
+        <span class="s1">launch</span><span class="s3">(</span><span class="s1">args</span><span class="s3">);</span>
+    <span class="s3">}</span>
+<span class="s3">}</span>
+</pre>
+</body>
+</html>
